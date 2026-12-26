@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachPlan</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  margin: 0;
+  color: #172b4d;
+}
+header {
+  background: #123b69;
+  color: white;
+  padding: 25px 18px;
+}
+header h1 { margin: 0; }
+main { padding: 20px; }
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+}
+select, input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border-radius: 7px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+button {
+  background: #123b69;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TeachPlan</h1>
+<p>Your Smart Teaching Companion</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Welcome, Teacher!</h2>
+<p>Plan, organise and manage your lessons.</p>
+</div>
+
+<div class="card">
+<h3>Create a Lesson Plan</h3>
+
+<label>School Level</label>
+<select id="level">
+<option>JSS</option>
+<option>SS</option>
+</select>
+
+<label>Curriculum</label>
+<select id="curriculum">
+<option>Nigerian Curriculum</option>
+<option>International Curriculum</option>
+</select>
+
+<label>Class</label>
+<input id="className" placeholder="e.g. JSS 1">
+
+<label>Subject</label>
+<input id="subject" placeholder="Enter subject">
+
+<label>Topic</label>
+<input id="topic" placeholder="Enter lesson topic">
+
+<label>Term</label>
+<select id="term">
+<option>First Term</option>
+<option>Second Term</option>
+<option>Third Term</option>
+</select>
+
+<button onclick="saveLesson()">Save Lesson Plan</button>
+</div>
+
+<div class="card">
+<h3>My Saved Lessons</h3>
+<div id="lessons">No lessons saved yet.</div>
+</div>
+</main>
+
+<script>
+function saveLesson() {
+  const lesson = {
+    level: document.getElementById("level").value,
+    curriculum: document.getElementById("curriculum").value,
+    className: document.getElementById("className").value,
+    subject: document.getElementById("subject").value,
+    topic: document.getElementById("topic").value,
+    term: document.getElementById("term").value
+  };
+
+  if (!lesson.subject || !lesson.topic) {
+    alert("Please enter a subject and topic.");
+    return;
+  }
+
+  let lessons = JSON.parse(localStorage.getItem("teachplan") || "[]");
+  lessons.push(lesson);
+  localStorage.setItem("teachplan", JSON.stringify(lessons));
+  showLessons();
+  alert("Lesson plan saved!");
+}
+
+function showLessons() {
+  let lessons = JSON.parse(localStorage.getItem("teachplan") || "[]");
+  document.getElementById("lessons").innerHTML =
+    lessons.length ? lessons.map((l, i) =>
+      `<p><b>${i + 1}. ${l.subject}</b><br>
+      ${l.className} - ${l.topic}<br>
+      ${l.level} | ${l.curriculum} | ${l.term}</p>`
+    ).join("") : "No lessons saved yet.";
+}
+
+showLessons();
+</script>
+
+</body>
+</html>
