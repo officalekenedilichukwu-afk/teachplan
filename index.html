@@ -404,6 +404,112 @@ async function teachPlanLogin() {
 }
 </script>
 
+<section id="teacher-dashboard" style="display:none;max-width:900px;margin:30px auto;padding:20px;">
+  <h1>Welcome to TeachPlan 🎓</h1>
+  <p id="teacher-welcome">Welcome, Teacher!</p>
+
+  <div style="background:#174b38;color:white;padding:20px;border-radius:12px;margin:15px 0;">
+    <h2>Your Teaching Workspace</h2>
+    <p>Plan lessons, organize subjects and manage your curriculum.</p>
+  </div>
+
+  <h2>Teacher Dashboard</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+    <div style="padding:18px;background:#eee;border-radius:10px;">
+      <h3>Lesson Planner</h3>
+      <p>Create and organize lesson plans.</p>
+      <button onclick="document.getElementById('lesson-planner').style.display='block'">Open Planner</button>
+    </div>
+    <div style="padding:18px;background:#eee;border-radius:10px;">
+      <h3>Curriculum Library</h3>
+      <p>Nigerian and international curriculum resources.</p>
+    </div>
+    <div style="padding:18px;background:#eee;border-radius:10px;">
+      <h3>Saved Lessons</h3>
+      <p>View your saved lesson plans below.</p>
+    </div>
+  </div>
+
+  <section id="lesson-planner" style="display:none;margin-top:25px;">
+    <h2>Create a Lesson Plan</h2>
+    <input id="lesson-subject" placeholder="Subject" style="width:100%;padding:12px;margin:6px 0;">
+    <input id="lesson-class" placeholder="Class (e.g. JSS 1, SS 2)" style="width:100%;padding:12px;margin:6px 0;">
+    <input id="lesson-topic" placeholder="Lesson topic" style="width:100%;padding:12px;margin:6px 0;">
+    <textarea id="lesson-objectives" placeholder="Learning objectives" style="width:100%;padding:12px;margin:6px 0;"></textarea>
+    <button onclick="saveTeachPlanLesson()">Save Lesson Plan</button>
+  </section>
+
+  <section style="margin-top:25px;">
+    <h2>My Saved Lessons</h2>
+    <div id="my-saved-lessons">No lessons saved yet.</div>
+  </section>
+
+  <button onclick="teachPlanLogout()" style="margin-top:20px;background:#a83232;color:white;padding:12px;border:0;border-radius:6px;">Sign Out</button>
+</section>
+
+<script>
+function showTeachPlanDashboard() {
+  const section = document.getElementById("teacher-dashboard");
+  const auth = document.getElementById("auth-section");
+
+  if (supabaseClient.auth.getSession) {
+    supabaseClient.auth.getSession().then(({data}) => {
+      if (data.session) {
+        section.style.display = "block";
+        auth.style.display = "none";
+        document.getElementById("teacher-welcome").textContent =
+          "Welcome, " + (data.session.user.user_metadata.full_name || "Teacher") + "!";
+        loadTeachPlanLessons();
+      }
+    });
+  }
+}
+
+async function saveTeachPlanLesson() {
+  const lesson = {
+    subject: document.getElementById("lesson-subject").value,
+    className: document.getElementById("lesson-class").value,
+    topic: document.getElementById("lesson-topic").value,
+    objectives: document.getElementById("lesson-objectives").value
+  };
+
+  if (!lesson.subject || !lesson.className || !lesson.topic) {
+    alert("Please enter subject, class and topic.");
+    return;
+  }
+
+  const lessons = JSON.parse(localStorage.getItem("teachplan_lessons") || "[]");
+  lessons.push(lesson);
+  localStorage.setItem("teachplan_lessons", JSON.stringify(lessons));
+  loadTeachPlanLessons();
+  alert("Lesson saved on this device!");
+}
+
+function loadTeachPlanLessons() {
+  const lessons = JSON.parse(localStorage.getItem("teachplan_lessons") || "[]");
+  const container = document.getElementById("my-saved-lessons");
+
+  container.innerHTML = lessons.length ? lessons.map((lesson, index) =>
+    `<div style="padding:12px;background:#f1f1f1;margin:8px 0;border-radius:8px;">
+      <strong>${lesson.subject} — ${lesson.className}</strong>
+      <p>${lesson.topic}</p>
+      <p>${lesson.objectives || ""}</p>
+    </div>`
+  ).join("") : "No lessons saved yet.";
+}
+
+async function teachPlanLogout() {
+  await supabaseClient.auth.signOut();
+  location.reload();
+}
+
+showTeachPlanDashboard();
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session) showTeachPlanDashboard();
+});
+</script>
+
 </body>
 </html>
 </body>
