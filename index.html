@@ -4,44 +4,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TeachPlan</title>
+<title>TeachPlan | Teacher Workspace</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f5f9;
   margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
   color: #172b4d;
 }
+
 header {
   background: #123b69;
   color: white;
-  padding: 25px 18px;
+  padding: 22px;
 }
+
 header h1 { margin: 0; }
-main { padding: 20px; }
+header p { margin-bottom: 0; }
+
+nav {
+  background: white;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid #ddd;
+}
+
+nav a {
+  text-decoration: none;
+  color: #123b69;
+  font-weight: bold;
+  white-space: nowrap;
+  padding: 10px;
+}
+
+main {
+  padding: 18px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.welcome {
+  background: #dceafe;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
 .card {
   background: white;
   padding: 18px;
-  margin-bottom: 15px;
   border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px #0000000b;
 }
-select, input, button {
+
+.card h3 { color: #123b69; }
+
+input, select, textarea, button {
   width: 100%;
   padding: 13px;
-  margin: 8px 0;
-  box-sizing: border-box;
+  margin: 7px 0;
+  border: 1px solid #ccd3df;
   border-radius: 7px;
-  border: 1px solid #ccc;
-  font-size: 16px;
+  font-size: 15px;
 }
+
 button {
   background: #123b69;
   color: white;
   border: none;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #20558c; }
+
+.lesson {
+  background: #f3f6fb;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #667085;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -49,14 +113,40 @@ button {
 <p>Your Smart Teaching Companion</p>
 </header>
 
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#planner">Lesson Planner</a>
+<a href="#curriculum">Curriculum</a>
+<a href="#saved">My Lessons</a>
+</nav>
+
 <main>
+
+<section id="dashboard" class="welcome">
+<h2>Welcome to TeachPlan!</h2>
+<p>Plan smarter. Teach better. Inspire learners.</p>
+<p>Your personal teaching workspace.</p>
+</section>
+
+<div class="grid">
 <div class="card">
-<h2>Welcome, Teacher!</h2>
-<p>Plan, organise and manage your lessons.</p>
+<h3>Lesson Planner</h3>
+<p>Create and organise lesson plans.</p>
 </div>
 
 <div class="card">
-<h3>Create a Lesson Plan</h3>
+<h3>Curriculum Library</h3>
+<p>Access curriculum resources.</p>
+</div>
+
+<div class="card">
+<h3>Teacher Workspace</h3>
+<p>Manage your teaching activities.</p>
+</div>
+</div>
+
+<section id="planner" class="card">
+<h2>Create Lesson Plan</h2>
 
 <label>School Level</label>
 <select id="level">
@@ -64,20 +154,20 @@ button {
 <option>SS</option>
 </select>
 
+<label>Class</label>
+<input id="className" placeholder="e.g. JSS 1">
+
 <label>Curriculum</label>
-<select id="curriculum">
+<select id="curriculumType">
 <option>Nigerian Curriculum</option>
 <option>International Curriculum</option>
 </select>
-
-<label>Class</label>
-<input id="className" placeholder="e.g. JSS 1">
 
 <label>Subject</label>
 <input id="subject" placeholder="Enter subject">
 
 <label>Topic</label>
-<input id="topic" placeholder="Enter lesson topic">
+<input id="topic" placeholder="Enter topic">
 
 <label>Term</label>
 <select id="term">
@@ -86,46 +176,101 @@ button {
 <option>Third Term</option>
 </select>
 
-<button onclick="saveLesson()">Save Lesson Plan</button>
-</div>
+<label>Learning Objectives</label>
+<textarea id="objectives" placeholder="What should learners achieve?"></textarea>
 
-<div class="card">
-<h3>My Saved Lessons</h3>
+<label>Teaching Activities</label>
+<textarea id="activities" placeholder="Describe teaching activities"></textarea>
+
+<label>Teaching Materials</label>
+<textarea id="materials" placeholder="List teaching materials"></textarea>
+
+<button onclick="saveLesson()">Save Lesson Plan</button>
+</section>
+
+<section id="curriculum" class="card">
+<h2>Curriculum Library</h2>
+<p>Choose your curriculum to organise your teaching.</p>
+<p>• Nigerian Curriculum</p>
+<p>• International Curriculum</p>
+<p>Curriculum documents and subject-specific schemes will be added as we build the library.</p>
+</section>
+
+<section id="saved" class="card">
+<h2>My Saved Lessons</h2>
 <div id="lessons">No lessons saved yet.</div>
-</div>
+</section>
+
 </main>
+
+<footer>
+<p>TeachPlan © 2026</p>
+<p>Empowering Teachers Through Technology</p>
+</footer>
 
 <script>
 function saveLesson() {
   const lesson = {
     level: document.getElementById("level").value,
-    curriculum: document.getElementById("curriculum").value,
     className: document.getElementById("className").value,
+    curriculum: document.getElementById("curriculumType").value,
     subject: document.getElementById("subject").value,
     topic: document.getElementById("topic").value,
-    term: document.getElementById("term").value
+    term: document.getElementById("term").value,
+    objectives: document.getElementById("objectives").value,
+    activities: document.getElementById("activities").value,
+    materials: document.getElementById("materials").value
   };
 
-  if (!lesson.subject || !lesson.topic) {
-    alert("Please enter a subject and topic.");
+  if (!lesson.className || !lesson.subject || !lesson.topic) {
+    alert("Please enter class, subject and topic.");
     return;
   }
 
-  let lessons = JSON.parse(localStorage.getItem("teachplan") || "[]");
-  lessons.push(lesson);
-  localStorage.setItem("teachplan", JSON.stringify(lessons));
+  let saved = JSON.parse(localStorage.getItem("teachplan") || "[]");
+  saved.push(lesson);
+  localStorage.setItem("teachplan", JSON.stringify(saved));
+
   showLessons();
-  alert("Lesson plan saved!");
+  alert("Lesson plan saved successfully!");
 }
 
 function showLessons() {
-  let lessons = JSON.parse(localStorage.getItem("teachplan") || "[]");
-  document.getElementById("lessons").innerHTML =
-    lessons.length ? lessons.map((l, i) =>
-      `<p><b>${i + 1}. ${l.subject}</b><br>
-      ${l.className} - ${l.topic}<br>
-      ${l.level} | ${l.curriculum} | ${l.term}</p>`
-    ).join("") : "No lessons saved yet.";
+  const saved = JSON.parse(localStorage.getItem("teachplan") || "[]");
+  const container = document.getElementById("lessons");
+
+  if (!saved.length) {
+    container.textContent = "No lessons saved yet.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  saved.forEach((lesson, index) => {
+    const item = document.createElement("div");
+    item.className = "lesson";
+
+    const heading = document.createElement("h3");
+    heading.textContent = (index + 1) + ". " + lesson.subject;
+
+    const details = document.createElement("p");
+    details.textContent = lesson.className + " | " + lesson.topic;
+
+    const curriculum = document.createElement("p");
+    curriculum.textContent = lesson.level + " | " + lesson.curriculum + " | " + lesson.term;
+
+    const objective = document.createElement("p");
+    objective.textContent = "Objectives: " + lesson.objectives;
+
+    const activities = document.createElement("p");
+    activities.textContent = "Activities: " + lesson.activities;
+
+    const materials = document.createElement("p");
+    materials.textContent = "Materials: " + lesson.materials;
+
+    item.append(heading, details, curriculum, objective, activities, materials);
+    container.appendChild(item);
+  });
 }
 
 showLessons();
