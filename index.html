@@ -289,7 +289,121 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("TeachPlan Supabase connection initialized!");
 </script>
+ 
+<section id="auth-section" style="max-width:420px;margin:30px auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #ddd;">
+  <h2>TeachPlan Teacher Account</h2>
+  <p>Create an account or sign in to continue.</p>
+
+  <input id="teacher-name" type="text" placeholder="Full name" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="teacher-email" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="teacher-password" type="password" placeholder="Password (at least 6 characters)" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <button onclick="teachPlanRegister()" style="width:100%;padding:12px;margin:6px 0;background:#174b38;color:white;border:0;border-radius:6px;">Create Teacher Account</button>
+
+  <button onclick="teachPlanLogin()" style="width:100%;padding:12px;margin:6px 0;background:#d69e32;color:white;border:0;border-radius:6px;">Sign In</button>
+
+  <p id="auth-message"></p>
+</section>
+
+<script>
+async function teachPlanRegister() {
+  const name = document.getElementById("teacher-name").value.trim();
+  const email = document.getElementById("teacher-email").value.trim();
+  const password = document.getElementById("teacher-password").value;
+
+  if (!name || !email || password.length < 6) {
+    document.getElementById("auth-message").textContent =
+      "Enter your name, email and a password of at least 6 characters.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  document.getElementById("auth-message").textContent = error
+    ? error.message
+    : "Registration received! Check your email for a confirmation link.";
+}
+
+async function teachPlanLogin() {
+  const email = document.getElementById("teacher-email").value.trim();
+  const password = document.getElementById("teacher-password").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("auth-message").textContent = error
+    ? error.message
+    : "Welcome back! You are signed in to TeachPlan.";
+}
+</script>
   
+<section id="auth-section" style="max-width:420px;margin:30px auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #ddd;">
+  <h2>TeachPlan Teacher Account</h2>
+  <p>Create an account or sign in to continue.</p>
+
+  <input id="teacher-name" type="text" placeholder="Full name" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="teacher-email" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="teacher-password" type="password" placeholder="Password (at least 6 characters)" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+
+  <button onclick="teachPlanRegister()" style="width:100%;padding:12px;margin:6px 0;background:#174b38;color:white;border:0;border-radius:6px;">Create Teacher Account</button>
+
+  <button onclick="teachPlanLogin()" style="width:100%;padding:12px;margin:6px 0;background:#d69e32;color:white;border:0;border-radius:6px;">Sign In</button>
+
+  <p id="auth-message"></p>
+</section>
+
+<script>
+async function teachPlanRegister() {
+  const name = document.getElementById("teacher-name").value.trim();
+  const email = document.getElementById("teacher-email").value.trim();
+  const password = document.getElementById("teacher-password").value;
+
+  if (!name || !email || password.length < 6) {
+    document.getElementById("auth-message").textContent =
+      "Enter your name, email and a password of at least 6 characters.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: { full_name: name }
+    }
+  });
+
+  document.getElementById("auth-message").textContent = error
+    ? error.message
+    : "Registration received! Check your email for a confirmation link.";
+}
+
+async function teachPlanLogin() {
+  const email = document.getElementById("teacher-email").value.trim();
+  const password = document.getElementById("teacher-password").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  document.getElementById("auth-message").textContent = error
+    ? error.message
+    : "Welcome back! You are signed in to TeachPlan.";
+}
+</script>
+
 </body>
 </html>
 </body>
