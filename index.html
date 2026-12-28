@@ -606,6 +606,27 @@ function exploreCurriculum() {
     return;
   }
 
+  if (curriculum === "nigerian" && level === "JSS 1" && subject === "Mathematics") {
+    results.innerHTML = `
+      <div class="card">
+        <h3>JSS 1 Mathematics — First Term</h3>
+        <p>Weekly Scheme of Work</p>
+
+        <h4>Week 1: Whole Numbers</h4>
+        <p><strong>Objective:</strong> Students should identify and work with whole numbers.</p>
+        <p><strong>Activity:</strong> Number identification and counting exercises.</p>
+        <p><strong>Materials:</strong> Number charts and textbooks.</p>
+
+        <h4>Week 2: Factors and Multiples</h4>
+        <p><strong>Objective:</strong> Students should identify factors and multiples.</p>
+        <p><strong>Activity:</strong> Solve factor and multiple exercises.</p>
+        <p><strong>Materials:</strong> Charts and worksheets.</p>
+
+        <h4>Week 3: LCM and HCF</h4>
+        <p><strong>Objective:</strong> Students should calculate LCM and HCF.</p>
+        <p><strong>Activity:</strong> Guided mathematical exercises.</p>
+        <p><strong>Materials:</strong> Mathematics textbooks and boards.</p>
+
   if (
     curriculum === "nigerian" &&
     level === "JSS 1" &&
@@ -662,7 +683,36 @@ function exploreCurriculum() {
       <h3>${curriculumName}</h3>
       <p><strong>Level:</strong> ${level}</p>
       <p><strong>Subject:</strong> ${subject}</p>
-      <p>Selection successful! Curriculum topics and schemes of work will be added here.</p>
+      <p>Selection successful! Curriculum topics and schemes of work will be added here.</p>        <h4>Week 4: Fractions</h4>
+        <p><strong>Objective:</strong> Students should identify and perform basic operations on fractions.</p>
+        <p><strong>Activity:</strong> Solve fraction problems.</p>
+        <p><strong>Materials:</strong> Fraction charts and textbooks.</p>
+
+        <h4>Week 5: Decimals</h4>
+        <p><strong>Objective:</strong> Students should read, write and compare decimals.</p>
+        <p><strong>Activity:</strong> Decimal exercises.</p>
+        <p><strong>Materials:</strong> Number charts and worksheets.</p>
+
+        <h4>Week 6: Revision</h4>
+        <p><strong>Objective:</strong> Students should review previous topics.</p>
+        <p><strong>Activity:</strong> Class revision exercises.</p>
+        <p><strong>Materials:</strong> Exercise books and textbooks.</p>
+
+        <h4>Week 7: Assessment</h4>
+        <p><strong>Objective:</strong> Students should demonstrate understanding.</p>
+        <p><strong>Activity:</strong> Class test and corrections.</p>
+        <p><strong>Materials:</strong> Test papers.</p>
+      </div>
+    `;
+  } else {
+    results.innerHTML = `
+      <div class="card">
+        <h3>${curriculum} — ${level} — ${subject}</h3>
+        <p>More curriculum content will be added soon.</p>
+      </div>
+    `;
+  }
+      }
     </div>
   `;
 }
