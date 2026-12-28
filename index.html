@@ -463,15 +463,47 @@ function showTeachPlanDashboard() {
       }
     });
   }
+
+
+async function saveLesson() {
+  const subject = document.getElementById("lesson-subject").value;
+  const className = document.getElementById("lesson-class").value;
+  const topic = document.getElementById("lesson-topic").value;
+  const objectives = document.getElementById("lesson-objectives").value;
+
+  if (!subject || !className || !topic) {
+    alert("Please enter subject, class and topic.");
+    return;
+  }
+
+  const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) {
+    alert("Please sign in again.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("Lesson plan")
+    .insert({
+      user_id: user.id,
+      Subject: subject,
+      class_name: className,
+      Topic: topic,
+      Objective: objectives,
+      Created: new Date().toISOString()
+    });
+
+  if (error) {
+    alert("Could not save lesson: " + error.message);
+    return;
+  }
+
+  await loadTeachPlanLessons();
+  alert("Lesson saved online successfully!");
 }
 
-async function saveTeachPlanLesson() {
-  const lesson = {
-    subject: document.getElementById("lesson-subject").value,
-    className: document.getElementById("lesson-class").value,
-    topic: document.getElementById("lesson-topic").value,
-    objectives: document.getElementById("lesson-objectives").value
-  };
 
   if (!lesson.subject || !lesson.className || !lesson.topic) {
     alert("Please enter subject, class and topic.");
@@ -485,17 +517,35 @@ async function saveTeachPlanLesson() {
   alert("Lesson saved on this device!");
 }
 
-function loadTeachPlanLessons() {
-  const lessons = JSON.parse(localStorage.getItem("teachplan_lessons") || "[]");
+async function loadTeachPlanLessons() {
   const container = document.getElementById("my-saved-lessons");
 
-  container.innerHTML = lessons.length ? lessons.map((lesson, index) =>
-    `<div style="padding:12px;background:#f1f1f1;margin:8px 0;border-radius:8px;">
-      <strong>${lesson.subject} — ${lesson.className}</strong>
-      <p>${lesson.topic}</p>
-      <p>${lesson.objectives || ""}</p>
-    </div>`
-  ).join("") : "No lessons saved yet.";
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    container.innerHTML = "Please sign in.";
+    return;
+  }
+
+  const { data: lessons, error } = await supabaseClient
+    .from("Lesson plan")
+    .select("*")
+    .eq("user_id", user.id);
+
+  if (error) {
+    container.innerHTML = "Could not load lessons: " + error.message;
+    return;
+  }
+
+  container.innerHTML = lessons.length
+    ? lessons.map(lesson => `
+      <div style="padding:12px;background:#f1f1f1;margin:8px 0;border-radius:8px;">
+        <strong>${lesson.Subject} — ${lesson.class_name}</strong>
+        <p>${lesson.Topic}</p>
+        <p>${lesson.Objective || ""}</p>
+      </div>
+    `).join("")
+    : "No lessons saved yet.";
 }
 
 async function teachPlanLogout() {
