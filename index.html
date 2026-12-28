@@ -602,9 +602,56 @@ function exploreCurriculum() {
   const results = document.getElementById("curriculum-results");
 
   if (!curriculum || !level || !subject) {
-    alert("Please select curriculum, school level and subject.");
+    alert("Please select curriculum, class and subject.");
     return;
   }
+
+  if (
+    curriculum === "nigerian" &&
+    level === "JSS 1" &&
+    subject === "Mathematics"
+  ) {
+    results.innerHTML = `
+      <div class="card">
+        <h3>Nigerian Curriculum — JSS 1 Mathematics</h3>
+
+        <h4>First Term</h4>
+        <ol>
+          <li>Whole Numbers</li>
+          <li>Factors and Multiples</li>
+          <li>LCM and HCF</li>
+          <li>Fractions</li>
+          <li>Decimals</li>
+        </ol>
+
+        <h4>Second Term</h4>
+        <ol>
+          <li>Percentages</li>
+          <li>Ratio and Proportion</li>
+          <li>Basic Algebra</li>
+          <li>Simple Equations</li>
+        </ol>
+
+        <h4>Third Term</h4>
+        <ol>
+          <li>Basic Geometry</li>
+          <li>Angles</li>
+          <li>Perimeter and Area</li>
+          <li>Introduction to Statistics</li>
+        </ol>
+
+        <p><strong>Note:</strong> These are starter topic groupings, not a verified official term-by-term NERDC scheme. Teachers can adapt them to their school's approved scheme.</p>
+      </div>
+    `;
+  } else {
+    results.innerHTML = `
+      <div class="card">
+        <h3>${curriculum} — ${level} — ${subject}</h3>
+        <p>The curriculum content for this selection will be added next.</p>
+      </div>
+    `;
+  }
+      }
 
   const curriculumName = curriculum === "nigerian"
     ? "Nigerian Curriculum"
