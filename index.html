@@ -141,7 +141,7 @@ footer {
 <select id="curriculum">
   <option value="">Choose curriculum</option>
   <option value="nigerian">Nigerian Curriculum</option>
-  <option value="international">International Curriculum</option>
+  <option value="british">British National Curriculum</option>
 </select>
 
 <label>Select School Level</label>
@@ -594,7 +594,32 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   if (session) showTeachPlanDashboard();
 });
 </script>
+<script>
+function exploreCurriculum() {
+  const curriculum = document.getElementById("curriculum").value;
+  const level = document.getElementById("curriculum-level").value;
+  const subject = document.getElementById("curriculum-subject").value;
+  const results = document.getElementById("curriculum-results");
 
+  if (!curriculum || !level || !subject) {
+    alert("Please select curriculum, school level and subject.");
+    return;
+  }
+
+  const curriculumName = curriculum === "nigerian"
+    ? "Nigerian Curriculum"
+    : "British National Curriculum";
+
+  results.innerHTML = `
+    <div class="card">
+      <h3>${curriculumName}</h3>
+      <p><strong>Level:</strong> ${level}</p>
+      <p><strong>Subject:</strong> ${subject}</p>
+      <p>Selection successful! Curriculum topics and schemes of work will be added here.</p>
+    </div>
+  `;
+}
+</script>
 </body>
 </html>
 </body>
