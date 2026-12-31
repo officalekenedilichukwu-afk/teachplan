@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachPlan | Teacher Workspace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172b4d}
+header{background:#123b69;color:#fff;padding:22px}
+header h1{margin:0} header p{margin-bottom:0}
+nav{background:#fff;padding:12px;display:flex;gap:10px;overflow-x:auto;border-bottom:1px solid #ddd}
+nav a{text-decoration:none;color:#123b69;font-weight:bold;white-space:nowrap;padding:10px}
+main{padding:18px;max-width:950px;margin:auto}
+.card,.welcome{background:#fff;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 8px #0000000b}
+.welcome{background:#dceafe}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+button{background:#123b69;color:#fff;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#d69e32}
+button.danger{background:#a83232}
+label{display:block;font-weight:bold;margin-top:8px}
+.muted{color:#667085;font-size:14px}
+.lesson,.week{background:#f3f6fb;padding:12px;margin:10px 0;border-radius:8px;overflow-wrap:anywhere}
+#app-area{display:none}
+footer{text-align:center;padding:25px;color:#667085}
+</style>
+</head>
+<body>
+<header><h1>TeachPlan</h1><p>Your Smart Teaching Companion</p></header>
+<nav>
+<a href="#dashboard">Dashboard</a><a href="#planner">Lesson Planner</a><a href="#curriculum-library">Curriculum</a><a href="#saved">My Lessons</a>
+</nav>
+<main>
+<section id="auth-section" class="card">
+<h2>TeachPlan Teacher Account</h2>
+<p>Create an account or sign in to continue.</p>
+<label for="teacher-name">Full name (for new accounts)</label>
+<input id="teacher-name" type="text" placeholder="Full name">
+<label for="teacher-email">Email address</label>
+<input id="teacher-email" type="email" placeholder="Email address" autocomplete="username">
+<label for="teacher-password">Password</label>
+<input id="teacher-password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+<div class="grid">
+<button type="button" onclick="teachPlanRegister()">Create Teacher Account</button>
+<button type="button" class="secondary" onclick="teachPlanLogin()">Sign In</button>
+</div>
+<p id="auth-message" role="status"></p>
+<p class="muted">If email confirmation is enabled, confirm your email before signing in.</p>
+</section>
+
+<div id="app-area">
+<section id="dashboard" class="welcome">
+<h2>Welcome to TeachPlan!</h2>
+<p id="teacher-welcome">Your personal teaching workspace.</p>
+<p>Plan smarter. Teach better. Inspire learners.</p>
+</section>
+
+<div class="grid">
+<section class="card"><h3>Lesson Planner</h3><p>Create and save lesson plans online.</p><a href="#planner">Open lesson planner</a></section>
+<section class="card"><h3>Curriculum Library</h3><p>Explore starter schemes for Nigerian and British curriculum selections.</p><a href="#curriculum-library">Open curriculum library</a></section>
+<section class="card"><h3>Saved Lessons</h3><p>View lesson plans saved to your teacher account.</p><a href="#saved">View saved lessons</a></section>
+</div>
+
+<section id="curriculum-library" class="card">
+<h2>Curriculum Library</h2>
+<p class="muted">Choose a curriculum, class and subject. The library currently contains starter schemes for JSS 1 Mathematics and English Language. Other selections are marked for future content. Confirm all schemes against your school's approved curriculum.</p>
+<label for="curriculum">Curriculum</label>
+<select id="curriculum"><option value="">Choose curriculum</option><option value="nigerian">Nigerian Curriculum</option><option value="british">British National Curriculum</option></select>
+<label for="curriculum-level">School level / class</label>
+<select id="curriculum-level">
+<option value="">Choose class</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SS 1</option><option>SS 2</option><option>SS 3</option>
+</select>
+<label for="curriculum-subject">Subject</label>
+<select id="curriculum-subject">
+<option value="">Choose subject</option><option>English Language</option><option>Mathematics</option><option>Basic Science</option><option>Social Studies</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>Government</option><option>Economics</option>
+</select>
+<button type="button" onclick="exploreCurriculum()">Explore Curriculum</button>
+<div id="curriculum-results" aria-live="polite"></div>
+</section>
+
+<section id="planner" class="card">
+<h2>Create Lesson Plan</h2>
+<label for="lesson-class">Class</label><input id="lesson-class" placeholder="e.g. JSS 1">
+<label for="lesson-subject">Subject</label><input id="lesson-subject" placeholder="Enter subject">
+<label for="lesson-topic">Topic</label><input id="lesson-topic" placeholder="Enter topic">
+<label for="lesson-term">Term</label><select id="lesson-term"><option>First Term</option><option>Second Term</option><option>Third Term</option></select>
+<label for="lesson-objectives">Learning objectives</label><textarea id="lesson-objectives" rows="3" placeholder="What should learners achieve?"></textarea>
+<label for="lesson-activities">Teaching activities</label><textarea id="lesson-activities" rows="3" placeholder="Describe teaching activities"></textarea>
+<label for="lesson-materials">Instructional materials</label><textarea id="lesson-materials" rows="3" placeholder="List teaching materials"></textarea>
+<button type="button" onclick="saveTeachPlanLesson()">Save Lesson Plan Online</button>
+<p id="lesson-message" role="status"></p>
+</section>
+
+<section id="saved" class="card">
+<h2>My Saved Lessons</h2>
+<button type="button" class="secondary" onclick="loadTeachPlanLessons()">Refresh lessons</button>
+<div id="my-saved-lessons">Sign in to view your lessons.</div>
+</section>
+<button type="button" class="danger" onclick="teachPlanLogout()">Sign Out</button>
+</div>
+</main>
+<footer><p>TeachPlan © 2026</p><p>Empowering Teachers Through Technology</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Supabase project connection */
+const SUPABASE_URL = "https://lycuvycrqjwnonhvucop.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ReXComcQgOyf-Sz6D2jgbA_fFnA2Sfu";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const starterSchemes = {
+  "nigerian|JSS 1|Mathematics": {
+    title:"Nigerian Curriculum — JSS 1 Mathematics",
+    terms:[
+      ["First Term",[
+        ["Whole Numbers","Identify and work with whole numbers.","Number identification and counting exercises.","Number charts and textbooks."],
+        ["Factors and Multiples","Identify factors and multiples.","Solve factor and multiple exercises.","Charts and worksheets."],
+        ["LCM and HCF","Calculate LCM and HCF.","Guided mathematical exercises.","Mathematics textbooks and board."],
+        ["Fractions","Identify and perform basic operations on fractions.","Solve fraction problems.","Fraction charts and textbooks."],
+        ["Decimals","Read, write and compare decimals.","Decimal exercises.","Number charts and worksheets."],
+        ["Revision","Review previous topics.","Class revision exercises.","Exercise books and textbooks."],
+        ["Assessment","Demonstrate understanding.","Class test and corrections.","Test papers."],
+        ["Number Bases","Understand basic number bases.","Convert simple numbers between bases.","Number charts and textbooks."],
+        ["Approximation","Round numbers to a required degree of accuracy.","Practise rounding whole numbers.","Worksheets and textbooks."],
+        ["Directed Numbers","Identify positive and negative numbers.","Use a number line to solve exercises.","Number line chart."],
+        ["Basic Algebra","Identify simple algebraic expressions.","Simplify basic expressions.","Mathematics textbooks."],
+        ["Revision and Assessment","Demonstrate understanding of the term's topics.","Revision exercises and assessment.","Test papers and exercise books."]
+      ]],
+      ["Second Term",[
+        ["Fractions and Operations","Perform basic operations with fractions.","Solve addition, subtraction, multiplication and division of fractions.","Fraction charts and textbooks."],
+        ["Decimals and Percentages","Relate decimals to percentages.","Convert decimals into percentages.","Worksheets and number charts."],
+        ["Ratio","Understand and simplify ratios.","Solve practical ratio questions.","Charts and textbooks."],
+        ["Proportion","Solve simple proportion problems.","Work through proportion exercises.","Worksheets and textbooks."],
+        ["Introduction to Algebra","Identify variables and simple expressions.","Write and simplify basic expressions.","Algebra charts and textbooks."],
+        ["Simple Equations","Solve simple linear equations.","Solve equations using guided examples.","Worksheets and textbooks."],
+        ["Basic Geometry","Identify basic geometric shapes.","Draw and identify different shapes.","Rulers, geometry sets and charts."],
+        ["Angles","Identify and measure angles.","Measure angles using a protractor.","Protractors and geometry sets."],
+        ["Perimeter","Calculate the perimeter of simple shapes.","Calculate perimeter using practical examples.","Rulers and worksheets."],
+        ["Area","Calculate the area of squares and rectangles.","Solve area problems.","Grid paper and rulers."],
+        ["Statistics","Collect and organise simple data.","Create simple tables and charts.","Graph paper and worksheets."],
+        ["Revision and Assessment","Demonstrate understanding of the term's topics.","Revision exercises and class assessment.","Test papers and exercise books."]
+      ]],
+      ["Third Term",[
+        ["Directed Numbers","Identify positive and negative numbers.","Use number lines to solve directed number problems.","Number line charts and textbooks."],
+        ["Approximation","Round numbers to a required degree of accuracy.","Practise rounding whole numbers and decimals.","Worksheets and textbooks."],
+        ["Number Bases","Understand basic number bases.","Convert simple numbers between bases.","Number charts and textbooks."],
+        ["Algebraic Expressions","Simplify basic algebraic expressions.","Practise collecting like terms.","Algebra charts and worksheets."],
+        ["Simple Equations","Solve simple equations.","Solve equations through guided exercises.","Textbooks and worksheets."],
+        ["Revision","Review previous topics.","Class revision exercises.","Exercise books and textbooks."],
+        ["Assessment","Demonstrate understanding of topics covered.","Class test and corrections.","Test papers."],
+        ["Mensuration","Calculate perimeter and area of simple shapes.","Solve practical mensuration problems.","Rulers, grid paper and textbooks."],
+        ["Data Collection","Collect and organise simple data.","Conduct a class survey and record results.","Worksheets and charts."],
+        ["Data Presentation","Present data using tables and charts.","Draw simple bar charts.","Graph paper and rulers."],
+        ["General Revision","Revise topics covered during the year.","Guided revision and practice questions.","Textbooks and exercise books."],
+        ["Final Assessment","Demonstrate overall understanding.","End-of-term examination.","Examination papers."]
+      ]]
+    ]
+  },
+  "nigerian|JSS 1|English Language": {
+    title:"Nigerian Curriculum — JSS 1 English Language",
+    terms:[
+      ["First Term",[
+        ["Revision of Primary English","Demonstrate basic English language skills.","Reading and oral exercises.","English textbooks."],
+        ["Parts of Speech","Identify common parts of speech.","Identify parts of speech in sentences.","Grammar charts."],
+        ["Nouns and Pronouns","Use nouns and pronouns correctly.","Sentence construction exercises.","Textbooks and worksheets."],
+        ["Verbs","Identify action and helping verbs.","Verb identification exercises.","Grammar charts."],
+        ["Adjectives and Adverbs","Use descriptive words appropriately.","Construct descriptive sentences.","English textbooks."],
+        ["Comprehension","Read and understand short passages.","Read passages and answer questions.","Comprehension passages."],
+        ["Vocabulary Development","Understand new words and their meanings.","Dictionary and vocabulary exercises.","Dictionaries and textbooks."],
+        ["Oral English","Practise clear speech and listening.","Listening and pronunciation drills.","Audio materials and word lists."],
+        ["Writing Skills","Write clear paragraphs.","Guided paragraph writing.","Writing charts and exercise books."],
+        ["Punctuation","Use basic punctuation marks correctly.","Edit sentences for punctuation.","Punctuation charts."],
+        ["Summary Skills","Identify main ideas in a short text.","Summarise a short passage orally and in writing.","Reading passages."],
+        ["Revision and Assessment","Review the term's language skills.","Revision and class assessment.","Test papers and exercise books."]
+      ]],
+      ["Second Term",[
+        ["Revision of First Term","Recall previous lessons.","Oral questions and exercises.","English textbooks."],
+        ["Tenses","Identify present, past and future tenses.","Construct sentences using different tenses.","Grammar charts."],
+        ["Sentence Construction","Construct meaningful sentences.","Write simple and compound sentences.","Worksheets and textbooks."],
+        ["Punctuation","Use punctuation marks correctly.","Correct sentences with punctuation errors.","Punctuation charts."],
+        ["Reading Comprehension","Understand and interpret passages.","Read passages and answer questions.","Reading passages."],
+        ["Vocabulary Development","Understand new words and their meanings.","Dictionary and vocabulary exercises.","Dictionaries and textbooks."],
+        ["Concord","Use subject–verb agreement in sentences.","Correct concord errors.","Grammar charts."],
+        ["Direct and Reported Speech","Distinguish direct and reported speech.","Change simple statements from direct to reported speech.","Textbooks and worksheets."],
+        ["Letter Writing","Identify features of informal letters.","Write an informal letter.","Letter samples and exercise books."],
+        ["Composition","Organise ideas into a short composition.","Write a guided composition.","Writing materials."],
+        ["Oral English","Improve pronunciation and listening skills.","Pronunciation and listening practice.","Audio materials."],
+        ["Revision and Assessment","Demonstrate understanding of the term's work.","Revision and class assessment.","Test papers."]
+      ]],
+      ["Third Term",[
+        ["Revision","Recall key language concepts.","Question-and-answer revision.","Textbooks."],
+        ["Word Classes","Recognise and use word classes.","Classify words in sentences.","Grammar charts."],
+        ["Adverbs and Prepositions","Use adverbs and prepositions correctly.","Complete sentence exercises.","Worksheets."],
+        ["Clauses and Phrases","Recognise simple clauses and phrases.","Identify clauses and phrases in sentences.","Grammar textbooks."],
+        ["Comprehension","Interpret written passages.","Read and answer comprehension questions.","Reading passages."],
+        ["Summary Writing","Identify and express main points.","Write short summaries.","Passage handouts."],
+        ["Descriptive Writing","Describe people, places and objects.","Write a descriptive paragraph.","Pictures and writing materials."],
+        ["Narrative Writing","Arrange events in sequence.","Write a short narrative.","Story prompts."],
+        ["Formal Letter Writing","Identify the format of a formal letter.","Write a simple formal letter.","Letter samples."],
+        ["Speech Work","Practise clear pronunciation and stress.","Oral drills and reading aloud.","Word lists and audio materials."],
+        ["General Revision","Review topics covered during the year.","Guided revision exercises.","Textbooks and exercise books."],
+        ["Final Assessment","Demonstrate overall language skills.","End-of-year assessment.","Examination papers."]
+      ]]
+    ]
+  }
+};
+
+function showMessage(id, message, isError=false){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.style.color=isError?"#a83232":"#174b38";
+}
+
+async function teachPlanRegister(){
+  const name=document.getElementById("teacher-name").value.trim();
+  const email=document.getElementById("teacher-email").value.trim();
+  const password=document.getElementById("teacher-password").value;
+  if(!name||!email||password.length<6){showMessage("auth-message","Enter your name, email and a password of at least 6 characters.",true);return;}
+  const {error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+  showMessage("auth-message",error?error.message:"Registration received. Check your email for a confirmation link.",!!error);
+}
+
+async function teachPlanLogin(){
+  const email=document.getElementById("teacher-email").value.trim();
+  const password=document.getElementById("teacher-password").value;
+  if(!email||!password){showMessage("auth-message","Enter your email and password.",true);return;}
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){showMessage("auth-message",error.message,true);return;}
+  await updateAuthView();
+}
+
+async function updateAuthView(){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  const signedIn=!!session;
+  document.getElementById("auth-section").style.display=signedIn?"none":"block";
+  document.getElementById("app-area").style.display=signedIn?"block":"none";
+  if(signedIn){
+    const name=session.user.user_metadata?.full_name||session.user.email||"Teacher";
+    document.getElementById("teacher-welcome").textContent="Welcome, "+name+"!";
+    await loadTeachPlanLessons();
+  }
+}
+
+async function teachPlanLogout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){alert(error.message);return;}
+  location.reload();
+}
+
+async function saveTeachPlanLesson(){
+  const subject=document.getElementById("lesson-subject").value.trim();
+  const className=document.getElementById("lesson-class").value.trim();
+  const topic=document.getElementById("lesson-topic").value.trim();
+  const objectives=document.getElementById("lesson-objectives").value.trim();
+  const activities=document.getElementById("lesson-activities").value.trim();
+  const materials=document.getElementById("lesson-materials").value.trim();
+  const term=document.getElementById("lesson-term").value;
+  if(!subject||!className||!topic){showMessage("lesson-message","Please enter class, subject and topic.",true);return;}
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!user){showMessage("lesson-message","Please sign in again.",true);return;}
+  const objectiveText=[objectives,activities?"Teaching activities: "+activities:"",materials?"Materials: "+materials:""].filter(Boolean).join("\n");
+  const {error}=await supabaseClient.from("Lesson plan").insert({
+    user_id:user.id,Subject:subject,class_name:className,Topic:topic,
+    Objective:objectiveText,Created:new Date().toISOString()
+  });
+  if(error){showMessage("lesson-message","Could not save lesson: "+error.message,true);return;}
+  showMessage("lesson-message","Lesson saved online successfully.");
+  await loadTeachPlanLessons();
+}
+
+async function loadTeachPlanLessons(){
+  const container=document.getElementById("my-saved-lessons");
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!user){container.textContent="Please sign in.";return;}
+  const {data:lessons,error}=await supabaseClient.from("Lesson plan").select("*").eq("user_id",user.id).order("Created",{ascending:false});
+  if(error){container.textContent="Could not load lessons: "+error.message;return;}
+  if(!lessons||!lessons.length){container.textContent="No lessons saved yet.";return;}
+  container.replaceChildren();
+  lessons.forEach((lesson,index)=>{
+    const card=document.createElement("div");card.className="lesson";
+    const title=document.createElement("strong");title.textContent=(index+1)+". "+(lesson.Subject||"Lesson")+" — "+(lesson.class_name||"");
+    const topic=document.createElement("p");topic.textContent="Topic: "+(lesson.Topic||"");
+    const objective=document.createElement("p");objective.textContent=lesson.Objective||"";
+    card.append(title,topic,objective);container.appendChild(card);
+  });
+}
+
+function exploreCurriculum(){
+  const curriculum=document.getElementById("curriculum").value;
+  const level=document.getElementById("curriculum-level").value;
+  const subject=document.getElementById("curriculum-subject").value;
+  const results=document.getElementById("curriculum-results");
+  if(!curriculum||!level||!subject){alert("Please select curriculum, class and subject.");return;}
+  const scheme=starterSchemes[[curriculum,level,subject].join("|")];
+  if(!scheme){
+    results.innerHTML="";
+    const note=document.createElement("div");note.className="week";
+    note.textContent="This curriculum selection is not in the starter library yet. More class and subject schemes will be added. Please use your school's approved scheme in the meantime.";
+    results.appendChild(note);return;
+  }
+  results.replaceChildren();
+  const heading=document.createElement("h3");heading.textContent=scheme.title;results.appendChild(heading);
+  const disclaimer=document.createElement("p");disclaimer.className="muted";
+  disclaimer.textContent="Starter teaching outline only — not a verified official term-by-term scheme. Confirm with your school's approved curriculum.";
+  results.appendChild(disclaimer);
+  scheme.terms.forEach(([term,weeks])=>{
+    const termHeading=document.createElement("h3");termHeading.textContent=term;results.appendChild(termHeading);
+    weeks.forEach((week,index)=>{
+      const card=document.createElement("div");card.className="week";
+      const h=document.createElement("h4");h.textContent="Week "+(index+1)+": "+week[0];
+      const objective=document.createElement("p");objective.innerHTML="<strong>Objective:</strong> ";
+      objective.appendChild(document.createTextNode(week[1]));
+      const activity=document.createElement("p");activity.innerHTML="<strong>Activity:</strong> ";
+      activity.appendChild(document.createTextNode(week[2]));
+      const materials=document.createElement("p");materials.innerHTML="<strong>Materials:</strong> ";
+      materials.appendChild(document.createTextNode(week[3]));
+      card.append(h,objective,activity,materials);results.appendChild(card);
+    });
+  });
+}
+
+supabaseClient.auth.onAuthStateChange(()=>{setTimeout(updateAuthView,0);});
+updateAuthView();
+</script>
+</body>
+</html>
